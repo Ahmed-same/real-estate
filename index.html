@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AqarHub — Find your home in Egypt</title>
+  <meta name="description" content="Browse apartments, villas, duplexes and chalets for sale and rent across Egypt.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-waves" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">AqarHub</span>
+      </a>
+      <nav class="nav">
+        <a href="#listings">Listings</a>
+        <a href="#areas">Areas</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="fav-btn" id="favBtn" type="button" aria-label="Saved homes">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        <span class="fav-count" id="favCount" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-text">
+        <p class="eyebrow">Homes across Egypt</p>
+        <h1>Find a place<br>you will <em>love</em> to live in.</h1>
+        <p class="hero-sub">Apartments, villas and chalets for sale and rent — from New Cairo to the North Coast.</p>
+        <form class="hero-search" id="heroSearch">
+          <input type="search" id="searchInput" placeholder="Search by area or keyword…" autocomplete="off">
+          <button type="submit">Search</button>
+        </form>
+        <div class="hero-stats">
+          <div><strong>18</strong><span>homes listed</span></div>
+          <div><strong>10</strong><span>areas covered</span></div>
+          <div><strong>0 EGP</strong><span>buyer fees</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img class="ha-1" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/3D_Rendering_of_Modern_Luxury_Villa_Exterior_with_Pool.jpg/960px-3D_Rendering_of_Modern_Luxury_Villa_Exterior_with_Pool.jpg" alt="">
+        <img class="ha-2" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Modern_living_room_with_large_windows_showing_view_of_trees_and_lake_in_daylight.jpg/960px-Modern_living_room_with_large_windows_showing_view_of_trees_and_lake_in_daylight.jpg" alt="">
+        <img class="ha-3" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Curved_modern_apartment_building_with_glass_stairwell_tower.jpg/960px-Curved_modern_apartment_building_with_glass_stairwell_tower.jpg" alt="">
+      </div>
+    </section>
+
+    <section class="container filters" id="listings">
+      <div class="chips" id="purposeChips" role="tablist" aria-label="Purpose">
+        <button class="chip active" data-purpose="all">All</button>
+        <button class="chip" data-purpose="Sale">For sale</button>
+        <button class="chip" data-purpose="Rent">For rent</button>
+      </div>
+      <div class="filter-row">
+        <select id="typeFilter" aria-label="Home type">
+          <option value="all">All types</option>
+          <option>Apartment</option><option>Villa</option><option>Duplex</option>
+          <option>Penthouse</option><option>Studio</option><option>Chalet</option><option>Townhouse</option>
+        </select>
+        <select id="areaFilter" aria-label="Area"><option value="all">All areas</option></select>
+        <select id="sortSelect" aria-label="Sort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="size-desc">Size: largest first</option>
+        </select>
+        <label class="fav-only"><input type="checkbox" id="favOnly"> Saved only</label>
+      </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="emptyState" hidden>No homes match your search. Try widening the filters.</p>
+    </section>
+
+    <section class="container areas" id="areas">
+      <h2>Popular areas</h2>
+      <div class="area-cards" id="areaCards"></div>
+    </section>
+
+    <section class="container contact" id="contact">
+      <div class="contact-card">
+        <div>
+          <h2>Talk to an agent</h2>
+          <p>Tell us what you are looking for and we will call you back within a day.</p>
+        </div>
+        <form id="contactForm" class="contact-form">
+          <input type="text" id="cName" placeholder="Your name" required>
+          <input type="tel" id="cPhone" placeholder="Phone number" required>
+          <button type="submit">Request a call</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand"><span class="brand-mark">A</span> AqarHub</span>
+      <p>Demo real-estate showcase. Listings are sample data.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <div class="modal-media"><img id="mImg" src="" alt=""></div>
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <span class="badge" id="mPurpose"></span>
+            <h3 id="mTitle"></h3>
+            <p class="modal-area" id="mArea"></p>
+          </div>
+          <p class="modal-price" id="mPrice"></p>
+        </div>
+        <div class="specs" id="mSpecs"></div>
+        <p class="modal-desc" id="mDesc"></p>
+        <div class="feature-list" id="mFeatures"></div>
+        <div class="modal-actions">
+          <button class="btn-primary" id="mRequest">Request a viewing</button>
+          <button class="btn-ghost" id="mFav">Save to favorites</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
